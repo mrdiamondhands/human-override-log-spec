@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "map_id": "example-review-desk",
+  "title": "Example decision ownership map",
+  "decision_points": [
+    {
+      "decision_point": "intake.classify",
+      "owner": "agent",
+      "agent_id": "agent-intake-1",
+      "description": "The agent proposes a category for an incoming request. A person can halt or escalate it.",
+      "escalation_to": "review lead",
+      "reviewer_role": "human reviewer"
+    },
+    {
+      "decision_point": "intake.release",
+      "owner": "shared",
+      "agent_id": "agent-intake-1",
+      "description": "The agent proposes releasing a review summary. A person approves, overrides, halts, or escalates.",
+      "escalation_to": "review lead",
+      "reviewer_role": "human reviewer"
+    },
+    {
+      "decision_point": "intake.exception",
+      "owner": "human",
+      "description": "A person decides how an exception is handled.",
+      "escalation_to": "review lead",
+      "reviewer_role": "senior reviewer"
+    },
+    {
+      "decision_point": "appeal.decision",
+      "owner": "human",
+      "description": "A person decides an appeal of an earlier decision.",
+      "escalation_to": "appeals lead",
+      "reviewer_role": "appeals reviewer"
+    }
+  ]
+}

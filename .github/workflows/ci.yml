@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+        node-version: ["18", "22"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Python tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Node tests
+        run: node --test tests/*.mjs
+      - name: Cross-language parity
+        run: python3 tests/parity.py
+      - name: Schema validation
+        run: |
+          python3 -m pip install --quiet jsonschema
+          python3 tests/validate_schemas.py
+      - name: Vector checks
+        run: |
+          python3 python/override_log.py verify-vectors
+          node typescript/override-log.mjs verify-vectors
+          python3 python/override_log.py validate-map examples/decision-map-example.json
+          node typescript/override-log.mjs validate-map examples/decision-map-example.json

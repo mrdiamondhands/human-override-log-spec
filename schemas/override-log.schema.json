@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hivibesllc.com/schemas/human-override-log-spec/override-log.schema.json",
+  "title": "Human override log v1",
+  "description": "A chain of human override records linked as SHA-256 hash-chained tamper-evident receipts, not a SEC Rule 17a-4 compliant recordkeeping archive. A documented human-review record, not legal advice or a certification. Privacy floor: reviewer surveillance fields are not allowed. Keys that record keystrokes, screen capture, mouse or cursor tracking, webcam, audio, location tracking, or biometric data are rejected, and any field not listed here is rejected because additionalProperties is false.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_count",
+    "head_hash",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "record_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "head_hash": {
+      "$ref": "#/$defs/sha256"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "override-record.schema.json"
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

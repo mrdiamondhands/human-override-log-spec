@@ -1,0 +1,55 @@
+# human-override-log-spec
+
+> Open JSON Schema plus zero-dependency Python and Node.js loggers and verifiers from Hi Vibes LLC for human-versus-agent decision ownership and override audit trails.
+
+Records are linked as SHA-256 hash-chained tamper-evident receipts, not a SEC Rule 17a-4 compliant recordkeeping archive.
+
+A documented human-review record, not legal advice or a certification. Hi Vibes LLC is not a law firm, customs broker, lender, or insurer.
+
+## Commands
+
+- python3 python/override_log.py log --decision-point ID --owner human|agent|shared --proposed-action TEXT --human-action approve|override|halt|escalate --reviewer-role ROLE --out override-log.json
+- python3 python/override_log.py append --log override-log.json ...
+- python3 python/override_log.py verify override-log.json [--map MAP] [--expect-head HASH] [--expect-count N]
+- python3 python/override_log.py validate-map examples/decision-map-example.json
+- python3 python/override_log.py export-receipts --log override-log.json --out receipts-export.json
+- python3 python/override_log.py verify-vectors
+- node typescript/override-log.mjs verify override-log.json
+- python3 tests/parity.py
+
+## Format
+
+- schema_version: 1.0
+- Record fields: schema_version, record_id, timestamp, decision_point, owner (human | agent | shared), agent_id, proposed_action, human_action (approve | override | halt | escalate), override_reason, reviewer_role, escalation_to, appeal_status, prev_hash, record_hash, optional tenant_id
+- Canonical JSON: UTF-8, keys sorted by Unicode code point, separators (",", ":"), same rules as sha256-compliance-receipts receipt format v1
+- Genesis prev_hash: 64 zeros
+- record_hash: SHA-256 of the canonical record with record_hash omitted
+- export-receipts writes a receipt-format-v1 chain that sha256-compliance-receipts can verify
+- Spec: spec/override-log-format-v1.md
+- Schemas: schemas/override-record.schema.json, schemas/override-log.schema.json, schemas/decision-map.schema.json
+
+## Privacy floor
+
+- No reviewer surveillance fields: no keystrokes, screen capture, mouse tracking, webcam, audio, location tracking, or biometric data
+- additionalProperties is false on records, logs, and decision maps
+- reviewer_role is a role label, not a personal identifier
+- Tools read and write local files only and make no network calls
+
+## Vectors
+
+- vectors/valid-chain.json: PASS
+- vectors/tampered-field.json: FAIL
+- vectors/deleted-record.json: FAIL
+- vectors/reordered-chain.json: FAIL
+- vectors/invalid-schema.json: FAIL
+- vectors/forbidden-surveillance-field.json: FAIL
+
+## Publisher
+
+Hi Vibes LLC. License: MIT.
+
+- https://github.com/mrdiamondhands/hi-vibes-compliance-mcp
+- https://github.com/mrdiamondhands/eval-guardrail-hitl-adapter
+- https://github.com/mrdiamondhands/sha256-compliance-receipts
+- https://humanintheloop.bot
+- https://hivibesllc.com/trust
