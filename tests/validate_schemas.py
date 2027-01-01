@@ -63,9 +63,14 @@ def main() -> int:
         log_c = SchemaCheck(reg["override-log.schema.json"], reg)
         rec_c = SchemaCheck(reg["override-record.schema.json"], reg)
         map_c = SchemaCheck(reg["decision-map.schema.json"], reg)
-        log_ok = lambda doc: not log_c.errors(doc)
-        rec_ok = lambda doc: not rec_c.errors(doc)
-        map_ok = lambda doc: not map_c.errors(doc)
+        def log_ok(doc):
+            return not log_c.errors(doc)
+
+        def rec_ok(doc):
+            return not rec_c.errors(doc)
+
+        def map_ok(doc):
+            return not map_c.errors(doc)
 
     print("engine: " + engine)
     for name in schemas:

@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import copy
 import json
-import os
 import re
 import subprocess
 import sys
@@ -423,7 +422,7 @@ class CliTests(unittest.TestCase):
 class ReadmeTests(unittest.TestCase):
     def test_readme_quickstart_runs_verbatim(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        block = re.search(r"## 30-second quickstart.*?\x60\x60\x60bash\n(.*?)\x60\x60\x60", readme, re.S).group(1)
+        block = re.search(r"## Quickstart.*?\x60\x60\x60bash\n(.*?)\x60\x60\x60", readme, re.S).group(1)
         r = subprocess.run(["bash", "-c", block], cwd=ROOT, text=True, capture_output=True)
         try:
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
