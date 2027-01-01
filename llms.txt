@@ -27,6 +27,7 @@ A documented human-review record, not legal advice or a certification. Hi Vibes 
 - export-receipts writes a receipt-format-v1 chain that sha256-compliance-receipts can verify
 - Spec: spec/override-log-format-v1.md
 - Schemas: schemas/override-record.schema.json, schemas/override-log.schema.json, schemas/decision-map.schema.json
+- Optional detached signature sidecar: schemas/receipt-signature-sidecar-v1.1.schema.json and docs/pqc-sidecar-v1.1-spec.md, canonical home pqc-receipt-signer
 
 ## Privacy floor
 
@@ -49,7 +50,11 @@ A documented human-review record, not legal advice or a certification. Hi Vibes 
 Hi Vibes LLC. License: MIT.
 
 - https://github.com/mrdiamondhands/hi-vibes-compliance-mcp
-- https://github.com/mrdiamondhands/eval-guardrail-hitl-adapter
+- https://github.com/mrdiamondhands/pqc-receipt-signer
 - https://github.com/mrdiamondhands/sha256-compliance-receipts
-- https://humanintheloop.bot
+- https://github.com/mrdiamondhands/agent-delegation-manifest
+- https://github.com/mrdiamondhands/mcp-tool-manifest-auditor
+- https://github.com/mrdiamondhands/eval-guardrail-hitl-adapter
+- https://hivibesllc.com
 - https://hivibesllc.com/trust
+- $495 AI agent audit: https://buy.stripe.com/bJeeVcdgh4YLcVW5LJ3kt3s

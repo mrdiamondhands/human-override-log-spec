@@ -1,0 +1,21 @@
+{
+  "note": "Vendored copies of the shared Hi Vibes PQC sidecar. CI fails if a copy drifts from the recorded SHA-256 or from the canonical file on the source repository default branch.",
+  "files": [
+    {
+      "path": "schemas/receipt-signature-sidecar-v1.1.schema.json",
+      "source_repo": "mrdiamondhands/pqc-receipt-signer",
+      "source_path": "schemas/receipt-signature-sidecar-v1.1.schema.json",
+      "source_commit": "448c942eebd21842254ac0fedf43db091f707ca0",
+      "canonical_url": "https://raw.githubusercontent.com/mrdiamondhands/pqc-receipt-signer/main/schemas/receipt-signature-sidecar-v1.1.schema.json",
+      "sha256": "2393e58d577439b585f063e168ce6aa349be2fc524cd4add7eec4b030dae6750"
+    },
+    {
+      "path": "docs/pqc-sidecar-v1.1-spec.md",
+      "source_repo": "mrdiamondhands/pqc-receipt-signer",
+      "source_path": "docs/pqc-sidecar-v1.1-spec.md",
+      "source_commit": "448c942eebd21842254ac0fedf43db091f707ca0",
+      "canonical_url": "https://raw.githubusercontent.com/mrdiamondhands/pqc-receipt-signer/main/docs/pqc-sidecar-v1.1-spec.md",
+      "sha256": "63cd0a93724b27fec1f548ff762c950a4ff01829ce54e3e5282d6fffad6c36b8"
+    }
+  ]
+}

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Public repository page brought up to the Hi Vibes README standard: badge row, pitch, quickstart with real command output, related-tools table, and the $495 audit block.
+- Added CODE_OF_CONDUCT.md, a pull request template with a required Proof section, Ruff lint in CI, and read-only CodeQL, Dependabot, gitleaks, and OpenSSF Scorecard workflows.
+- Vendored the canonical v1.1 sidecar schema and spec from pqc-receipt-signer. CI fails if a copy drifts.
+
 ## v0.1.0 — 2026-12-26
 
 Initial release.

@@ -133,7 +133,7 @@ test("receipt export verifies with sha256-compliance-receipts", { skip: !existsS
 
 test("README quickstart runs verbatim", () => {
   const readme = readFileSync(join(root, "README.md"), "utf8");
-  const m = readme.match(/## 30-second quickstart.*?\x60\x60\x60bash\n(.*?)\x60\x60\x60/s);
+  const m = readme.match(/## Quickstart.*?\x60\x60\x60bash\n(.*?)\x60\x60\x60/s);
   assert.ok(m, "quickstart block found");
   const r = spawnSync("bash", ["-c", m[1]], { cwd: root, encoding: "utf8" });
   try {
